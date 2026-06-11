@@ -1,0 +1,381 @@
+/* 🌿 Base Layout */
+.privacy-container {
+  background: linear-gradient(135deg, #a8d8ff 0%, #d7e8ff 50%, #f5fcff 100%);
+  min-height: 100vh;
+  width: 100vw;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: "Poppins", sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* 🌿 Card Style */
+.privacy-card {
+  margin-top: 150px;
+  background: white;
+  width: 80%;
+  max-width: 800px;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.privacy-card h2 {
+  text-align: center;
+  color: #005fcc;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+/* 🌿 Individual Privacy Item */
+.privacy-item {
+  background: #f7fbff;
+  border-radius: 10px;
+  border: 1px solid #e0e6ef;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s ease, border 0.3s ease;
+}
+
+.privacy-item:hover {
+  background: #eef7ff;
+}
+
+.privacy-text h3 {
+  color: #005fcc;
+  font-size: 16px;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.privacy-text p {
+  color: #333;
+  font-size: 13px;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* 🌿 Buttons */
+.privacy-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.btn-clear,
+.btn-reset,
+.btn-download,
+.btn-delete {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.btn-clear {
+  background: #4aa8ff;
+  color: white;
+}
+
+.btn-reset {
+  background: #7b68ee;
+  color: white;
+}
+
+.btn-download {
+  background: #28a745;
+  color: white;
+}
+
+.btn-delete {
+  background: #ff4d4d;
+  color: white;
+}
+
+.btn-clear:hover,
+.btn-reset:hover,
+.btn-download:hover,
+.btn-delete:hover {
+  transform: scale(1.05);
+}
+
+/* 🌿 Toggle Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 45px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  background-color: #ccc;
+  border-radius: 34px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: #3b5bdb;
+}
+
+input:checked + .slider:before {
+  transform: translateX(21px);
+}
+
+/* 🌙 Dark Mode Support */
+.app.dark-mode .privacy-container {
+  background: linear-gradient(135deg, #121212 0%, #1e1e1e 100%);
+  color: #f0f0f0;
+}
+
+.app.dark-mode .privacy-card {
+  background: rgba(40, 40, 40, 0.8);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.05);
+}
+
+.app.dark-mode .privacy-item {
+  background: #2a2a2a;
+  border: 1px solid #444;
+}
+
+.app.dark-mode .privacy-text h3 {
+  color: #4aa8ff;
+}
+
+.app.dark-mode .privacy-text p {
+  color: #d0d0d0;
+}
+
+.app.dark-mode .btn-clear {
+  background: #005fcc;
+  color: #fff;
+}
+
+.app.dark-mode .btn-reset {
+  background: #4aa8ff;
+  color: #fff;
+}
+
+.app.dark-mode .btn-download {
+  background: #3cb371;
+  color: #fff;
+}
+
+.app.dark-mode .btn-delete {
+  background: #ff4d4d;
+  color: #fff;
+}
+
+.app.dark-mode .slider {
+  background-color: #555;
+}
+
+.app.dark-mode .switch input:checked + .slider {
+  background-color: #4aa8ff;
+}
+
+/* 🌿 Responsive Design */
+@media (max-width: 768px) {
+  .privacy-card {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .privacy-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .privacy-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .privacy-actions button {
+    width: 100%;
+  }
+}
+.privacy-container.dark-mode {
+  background: #121212;
+  color: #eaefff;
+}
+
+.privacy-container.dark-mode .privacy-card {
+  background: rgba(18, 26, 48, 0.72);
+  border: 1px solid rgba(84, 111, 180, 0.3);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+.privacy-container.dark-mode .privacy-card h2 {
+  color: #88b4ff;
+}
+
+.privacy-container.dark-mode .privacy-item {
+  background: rgba(27, 37, 66, 0.65);
+  border: 1px solid rgba(86, 111, 160, 0.35);
+}
+
+.privacy-container.dark-mode .privacy-text h3 {
+  color: #a8c9ff;
+}
+
+.privacy-container.dark-mode .privacy-text p {
+  color: #c8d6ff;
+}
+
+.privacy-container.dark-mode .btn-clear {
+  background: #457dff;
+}
+
+.privacy-container.dark-mode .btn-reset {
+  background: #6c5ce7;
+}
+
+.privacy-container.dark-mode .btn-download {
+  background: #2ecc71;
+}
+
+.privacy-container.dark-mode .btn-delete {
+  background: #e74c3c;
+}
+
+.privacy-container.dark-mode .slider {
+  background: #475d8a;
+}
+
+.privacy-container.dark-mode input:checked + .slider {
+  background: #497dff;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .privacy-card { width: 95%; padding: 22px; }
+  .privacy-item { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .btn-clear, .btn-reset, .btn-download, .btn-delete { width: 100%; text-align: center; }
+}
+/* ============================
+   PRIVACY PAGE RESPONSIVE FIX
+   (keeps desktop UI same)
+============================ */
+
+/* Prevent 100vw overflow */
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.privacy-container {
+  width: 100%; /* safer than 100vw */
+}
+
+/* Mobile + small tablets */
+@media (max-width: 768px) {
+
+  .privacy-container {
+    padding: 18px;
+    align-items: flex-start;
+  }
+
+  /* Card should not be pushed too far down */
+  .privacy-card {
+    margin-top: 60px;   /* was 150px */
+    width: 100%;
+    padding: 18px;
+  }
+
+  .privacy-card h2 {
+    font-size: 20px;
+  }
+
+  .privacy-text h3 {
+    font-size: 15px;
+  }
+
+  .privacy-text p {
+    font-size: 13px;
+  }
+
+  .privacy-item {
+    padding: 14px 16px;
+  }
+
+  .privacy-actions {
+    margin-top: 18px;
+    gap: 12px;
+  }
+
+  .btn-clear,
+  .btn-reset,
+  .btn-download,
+  .btn-delete {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 480px) {
+
+  .privacy-container {
+    padding: 14px;
+  }
+
+  .privacy-card {
+    margin-top: 600px;
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .privacy-item {
+    padding: 13px 14px;
+  }
+
+  .switch {
+    width: 42px;
+    height: 22px;
+  }
+
+  .slider:before {
+    height: 16px;
+    width: 16px;
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(20px);
+  }
+}

@@ -1,0 +1,183 @@
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #a8d8ff 0%, #d7e8ff 50%, #f5fcff 100%);
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Floating bubbles */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(120, 170, 231, 0.233);
+  animation: float-login 12s ease-in-out infinite;
+  z-index: 0;
+}
+.bubble:nth-child(2) { width: 100px; height: 100px; top: 10%; left: 5%; animation-duration: 15s; }
+.bubble:nth-child(3) { width: 180px; height: 180px; top: 20%; right: 10%; animation-duration: 18s; }
+.bubble:nth-child(4) { width: 90px; height: 90px; bottom: 15%; left: 20%; animation-duration: 12s; }
+
+@keyframes float-login {
+  0% { transform: translateY(0) translateX(0); opacity: 0.7; }
+  50% { transform: translateY(-40px) translateX(20px); opacity: 0.4; }
+  100% { transform: translateY(0) translateX(0); opacity: 0.7; }
+}
+
+.background-accent {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.15), transparent 60%),
+              radial-gradient(circle at 20% 80%, rgba(255,255,255,0.2), transparent 70%);
+  z-index: 0;
+}
+
+/* Card */
+.login-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(18px);
+  padding: 36px;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  width: 400px;
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.login-card h2 {
+  margin-bottom: 8px;
+  color: #2b2b2b;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.subtitle {
+  color: #444;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* Inputs */
+.login-input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #292929;
+  outline: none;
+}
+
+.login-input::placeholder {
+  color: rgba(100, 100, 100, 0.8);
+}
+
+/* Buttons */
+.login-button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #4b8efc;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.login-button:hover {
+  background: #3773d1;
+  transform: translateY(-2px);
+}
+.google-btn {
+  width: 100%;
+  padding: 11px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+
+.google-btn:hover {
+  background: #f1f1f1;
+  transform: translateY(-2px);
+}
+
+/* Divider */
+.divider {
+  margin-top: 14px;
+  color: #777;
+  font-size: 13px;
+  position: relative;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  width: 30%;
+  height: 1px;
+  background: #ccc;
+  top: 50%;
+}
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+/* Toggle text */
+.toggle-text {
+  margin-top: 14px;
+  color: #2d47c2;
+  font-size: 13px;
+}
+.toggle-text span {
+  color: #e6a300;
+  cursor: pointer;
+  font-weight: bold;
+}
+.toggle-text span:hover { color: #a97b00; }
+
+/* Message */
+.login-message {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #ff5e5e;
+}
+/* Forgot Password Styling */
+.forgot-password-container {
+  width: 100%;
+  text-align: right;
+  height: 12px;
+}
+
+.forgot-password-link {
+  color: #2b4bff;
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.forgot-password-link:hover {
+  color: #1026a0;
+  text-decoration: underline;
+}

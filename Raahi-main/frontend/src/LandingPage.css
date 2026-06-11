@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: #0c2937;
+  overflow-x: hidden;
+  background: #0c1124;
+}
+
+/* Container */
+.landing-page {
+  min-height: 100vh;
+  width: 100vw;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 30px;
+  position: relative;
+  text-align: center;
+}
+
+/* Soft overlay lighting */
+.landing-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 24, 61, 0.32);
+  backdrop-filter: blur(3px);
+  z-index: -1;
+}
+
+/* Navbar */
+.nav {
+  width: 100%;
+  padding: 12px 25px;
+  display: flex;
+  justify-content: center;
+}
+
+.logo {
+  width: 120px;
+  height: auto;
+}
+
+/* HERO CONTENT */
+.hero {
+  margin-top: 40px;
+  padding: 0 20px;
+  max-width: 700px;
+}
+
+.hero-title {
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 600;
+  font-family: "Playfair Display", serif;
+  line-height: 1.4;
+  color: #0c2937;
+  text-shadow: 0px 0px 20px rgba(255,255,255,0.9);
+  animation: softglow 3s infinite alternate ease-in-out;
+}
+
+@keyframes softglow {
+  from { text-shadow: 0 0 12px rgba(255,255,255,0.6); }
+  to { text-shadow: 0 0 25px rgba(255,255,255,0.9); }
+}
+
+.hero-sub {
+  font-size: clamp(14px, 2vw, 18px);
+  margin-top: 15px;
+  opacity: 0.9;
+}
+
+/* Buttons */
+.buttons {
+  margin-top: 25px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  padding: 12px 28px;
+  border-radius: 28px;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.primary {
+  background: linear-gradient(90deg, #7eb6ff, #d3e3ff);
+  color: #0c1124;
+  font-weight: 600;
+  box-shadow: 0px 0px 15px rgba(148, 199, 255, 0.7);
+}
+
+.secondary {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.5);
+  color: white;
+}
+
+/* Button Hover */
+.btn:hover {
+  transform: scale(1.08);
+  filter: brightness(1.15);
+}
+
+/* Feature Cards */
+.cards {
+  margin-top: 80px;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 14px 18px;
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  font-size: 14px;
+  min-width: 150px;
+  animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Footer */
+.footer {
+  margin-top: 60px;
+  padding-bottom: 30px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Fade animation */
+.fade-in {
+  animation: fade 1.6s ease forwards;
+}
+
+.fade-in-delay {
+  opacity: 0;
+  animation: fade 2.5s ease forwards;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ✅ RESPONSIVE BREAKPOINTS */
+@media (max-width: 768px) {
+  .buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    min-width: 130px;
+  }
+
+  .footer {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cards {
+    gap: 12px;
+  }
+
+  .hero {
+    margin-top: 50px;
+  }
+
+  .card {
+    font-size: 13px;
+    padding: 12px 16px;
+  }
+
+  .logo {
+    width: 85px !important;
+  }
+  .nav {
+    padding: 10px 16px;
+  }
+}
+
+
+@media (max-width: 360px) {
+  .logo {
+    width: 75px !important;
+  }
+
+  .hero {
+    margin-top: 50px;
+  }
+}

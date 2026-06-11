@@ -1,0 +1,167 @@
+.tc-body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #a8d8ff 0%, #d7e8ff 50%, #f5fcff 100%);
+  min-height: 100vh;
+  min-width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 20px;
+  position: relative;
+}
+
+/* ✅ Top-left logo fixed outside the box */
+.tc-logo-wrapper {
+  position: absolute;
+  top: 40px;
+  left: 100px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+}
+
+.tc-logo-fixed {
+  width: 100px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.tc-container {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
+  width: 95%;
+  max-width: 900px;
+  padding: 50px;
+  color: #333;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  text-align: left;
+}
+
+.tc-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a237e;
+  margin-bottom: 8px;
+}
+
+.tc-date {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.tc-text {
+  max-height: 350px;
+  overflow-y: auto;
+  font-size: 15px;
+  line-height: 1.7;
+  padding-right: 10px;
+}
+
+.tc-text::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tc-text::-webkit-scrollbar-thumb {
+  background-color: rgba(120, 120, 120, 0.3);
+  border-radius: 4px;
+}
+
+.tc-list {
+  margin: 15px 0;
+  padding-left: 20px;
+  list-style-type: disc;
+}
+
+.tc-list li {
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.tc-checkbox {
+  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.tc-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+.tc-btn {
+  margin-top: 30px;
+  width: 100%;
+  background: linear-gradient(90deg, #4f9aff, #007bff);
+  border: none;
+  padding: 14px;
+  border-radius: 30px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0.6;
+}
+
+.tc-btn-enabled {
+  opacity: 1;
+}
+
+.tc-btn-enabled:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+/* ✅ Responsive layout */
+@media (max-width: 768px) {
+  .tc-container {
+    padding: 35px 25px;
+  }
+
+  .tc-title {
+    font-size: 22px;
+  }
+
+  .tc-text {
+    max-height: 300px;
+    font-size: 14px;
+  }
+
+  .tc-logo-fixed {
+    width: 38px;
+    height: 38px;
+  }
+
+  .tc-brand-name {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tc-logo-wrapper {
+    top: 15px;
+    left: 20px;
+    gap: 8px;
+  }
+
+  .tc-container {
+    padding: 25px 20px;
+  }
+
+  .tc-title {
+    font-size: 20px;
+  }
+}

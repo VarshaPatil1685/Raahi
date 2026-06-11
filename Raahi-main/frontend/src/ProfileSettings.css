@@ -1,0 +1,616 @@
+/* ============================
+   GLOBAL + RESET
+============================ */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  background: #eaf4ff;
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+  background: #121212;
+  color: #e0e0e0;
+}
+
+/* ============================
+   MAIN LAYOUT
+============================ */
+.ps-layout {
+  display: flex;
+  width: 100vw;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================
+   SIDEBAR
+============================ */
+.ps-sidebar {
+  width: 260px;
+  background: white;
+  padding: 20px 0;
+  position: fixed;         /* Stick to extreme left */
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-right: 1px solid #dce6f9;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark-mode .ps-sidebar {
+  background: #1e1e1e;
+  border-right: 1px solid #333;
+}
+
+/* Sidebar Header */
+.ps-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px 20px;
+}
+
+.ps-back-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #007bff;
+}
+
+body.dark-mode .ps-back-btn {
+  color: #4aa8ff;
+}
+
+.ps-sidebar-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #007bff;
+}
+
+body.dark-mode .ps-sidebar-header h2 {
+  color: #4aa8ff;
+}
+
+/* Sidebar List */
+.ps-sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ps-sidebar ul li {
+  padding: 12px 25px;
+  font-weight: 500;
+  color: #007bff;
+  cursor: pointer;
+  border-left: 4px solid transparent;
+  transition: 0.25s;
+}
+
+.ps-sidebar ul li.active,
+.ps-sidebar ul li:hover {
+  background: #e9f3ff;
+  border-left: 4px solid #007bff;
+}
+
+body.dark-mode .ps-sidebar ul li {
+  color: #a3cfff;
+}
+
+body.dark-mode .ps-sidebar ul li:hover,
+body.dark-mode .ps-sidebar ul li.active {
+  background: #2b2b2b;
+  border-left: 4px solid #4aa8ff;
+}
+
+/* Mode Toggle */
+.ps-mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ps-mode-icon {
+  font-size: 16px;
+}
+
+/* Logout */
+.ps-logout {
+  color: #ff4d4d !important;
+  font-weight: 600;
+}
+
+.ps-logout:hover {
+  background: #ffeaea;
+  border-left-color: #ff4d4d !important;
+}
+
+/* ============================
+   NOTIFICATION ITEM
+============================ */
+.ps-notification-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ps-notification-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bell-icon {
+  color: #3b5bdb;
+  font-size: 18px;
+  animation: ring 0.4s;
+}
+
+.bell-icon-off {
+  font-size: 18px;
+  color: #777;
+}
+
+@keyframes ring {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(15deg); }
+  50% { transform: rotate(-15deg); }
+  75% { transform: rotate(8deg); }
+  100% { transform: rotate(0); }
+}
+
+/* Toggle Switch */
+.switch {
+  position: relative;
+  width: 34px;
+  height: 16px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  background: #ccc;
+  top: 0; left: 0;
+  right: 0; bottom: 0;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.slider:before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  left: 1px;
+  bottom: 1px;
+  transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+  background: #3b5bdb;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(18px);
+}
+
+/* ============================
+   MAIN SECTION
+============================ */
+.ps-content {
+  margin-left: 240px; /* because sidebar fixed */
+  width: calc(100% - 240px);
+  padding: 40px;
+  margin-top: 50px;
+}
+
+.photo-container img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  min-width: 130px;
+  min-height: 130px;
+}
+
+
+.ps-header h3 {
+  font-weight: 600;
+  color: #007bff;
+  font-size: 1.7rem;
+}
+
+body.dark-mode .ps-header h3 {
+  color: #4aa8ff;
+}
+
+/* ============================
+   PROFILE CARD
+============================ */
+.profile-card {
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 850px;
+  margin: auto;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+body.dark-mode .profile-card {
+  background: rgba(40, 40, 40, 0.6);
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.07);
+}
+
+/* ============================
+   PROFILE PHOTO
+============================ */
+.profile-photo {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.photo-container {
+  position: relative;
+  display: inline-block;
+}
+
+.photo-container img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #007bff;
+}
+
+body.dark-mode .photo-container img {
+  border-color: #4aa8ff;
+}
+
+/* Camera Icon */
+.camera-icon {
+  position: absolute;
+  bottom: 0;
+  right: 35px;
+  background: #007bff;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.camera-icon:hover {
+  background: #005fcc;
+  transform: scale(1.1);
+}
+
+/* Buttons below photo */
+.photo-buttons {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.upload-btn,
+.delete-btn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  color: white;
+}
+
+.upload-btn { background: #007bff; }
+.delete-btn { background: #ff4d4d; }
+
+.upload-btn:hover { background: #005fcc; }
+.delete-btn:hover { background: #d93636; }
+
+.profile-photo input {
+  display: none;
+}
+
+/* ============================
+   FORM
+============================ */
+.form-row {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 240px;
+}
+
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+  color: #004c99;
+}
+
+body.dark-mode .form-group label {
+  color: #d0e3ff;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cce0ff;
+  border-radius: 8px;
+  background: white;
+  outline: none;
+}
+
+body.dark-mode input,
+body.dark-mode textarea {
+  background: #2b2b2b;
+  color: white;
+  border-color: #4aa8ff;
+}
+
+/* Gender Options */
+.gender-options {
+  display: flex;
+  gap: 20px;
+}
+
+/* Save Button */
+.save-btn {
+  display: block;
+  margin: 30px auto 0;
+  padding: 12px 30px;
+  background: #007bff;
+  color: white;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background: #005fcc;
+}
+  
+/* ============================
+   RESPONSIVE
+============================ */
+@media (max-width: 768px) {
+  .ps-sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .ps-content {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+/* ============================
+   BETTER RESPONSIVE PATCH
+   (keeps layout clean)
+============================ */
+
+/* Fix 100vw horizontal scroll issues */
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.ps-layout {
+  width: 100%;
+}
+
+/* ---------- TABLET (<= 1024px) ---------- */
+@media (max-width: 1024px) {
+  .ps-content {
+    padding: 28px;
+  }
+
+  .profile-card {
+    padding: 24px;
+  }
+}
+
+/* ---------- MOBILE (<= 768px) ---------- */
+@media (max-width: 768px) {
+
+  /* Sidebar becomes top bar */
+  .ps-sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 14px 0;
+  }
+
+  .ps-sidebar-header {
+    padding: 0 14px 14px;
+  }
+
+  .ps-sidebar-header h2 {
+    font-size: 18px;
+  }
+
+  .ps-sidebar ul li {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  /* Content full width */
+  .ps-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 18px;
+    margin-top: 10px;
+  }
+
+  .ps-header h3 {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  /* Card */
+  .profile-card {
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  /* Photo smaller */
+  .photo-container img {
+    width: 105px;
+    height: 105px;
+    min-width: 105px;
+    min-height: 105px;
+  }
+
+  .camera-icon {
+    width: 34px;
+    height: 34px;
+    right: 25px;
+  }
+
+  /* Buttons smaller */
+  .upload-btn,
+  .delete-btn {
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+
+  /* Form spacing */
+  .form-row {
+    gap: 14px;
+  }
+
+  .form-group {
+    min-width: 100%;
+  }
+
+  input,
+  textarea {
+    padding: 11px;
+    font-size: 14px;
+  }
+
+  /* Gender options stack */
+  .gender-options {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Save button */
+  .save-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+  }
+}
+
+/* ---------- SMALL MOBILE (<= 480px) ---------- */
+@media (max-width: 480px) {
+  .ps-content {
+    padding: 14px;
+  }
+
+  .profile-card {
+    padding: 16px;
+  }
+
+  .ps-sidebar-header h2 {
+    font-size: 17px;
+  }
+
+  .ps-sidebar ul li {
+    font-size: 13.5px;
+  }
+
+  .ps-back-btn {
+    font-size: 18px;
+  }
+}
+/* ============================
+   MOBILE HAMBURGER SIDEBAR (PROFILE)
+============================ */
+
+.ps-hamburger-btn {
+  display: none;
+}
+
+/* Mobile only */
+@media (max-width: 768px) {
+
+  /* Sidebar becomes overlay */
+  .ps-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 260px;
+    z-index: 999;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 6px 0px 20px rgba(0,0,0,0.15);
+    padding: 18px 0;
+  }
+
+  /* Sidebar open */
+  .ps-sidebar.open {
+    transform: translateX(0);
+  }
+
+  /* Content becomes full width */
+  .ps-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 18px;
+    margin-top: 10px;
+  }
+
+  /* Hamburger button visible */
+  .ps-hamburger-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 1px solid #dce6f9;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    margin-top: 320px;
+  }
+
+  /* Dark mode hamburger */
+  body.dark-mode .ps-hamburger-btn {
+    background: #1e1e1e;
+    border-color: #333;
+    color: #e0e0e0;
+  }
+
+  /* Overlay */
+  .ps-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 998;
+  }
+}

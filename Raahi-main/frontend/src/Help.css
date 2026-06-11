@@ -1,0 +1,286 @@
+/* ─────────── Base ─────────── */
+.help-container {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 24px 22px 60px;
+}
+
+.help-header {
+  text-align: left;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 32px;
+  color: var(--accent);
+  margin-top: 600px;
+}
+.help-accordion-item {
+  width: 80vw;              /* prevents width shift */
+  box-sizing: border-box;   /* ensures consistent size */
+}
+
+
+.help-accordion-item.open {
+  border-radius: 12px;
+}
+/* Prevent width expansion when accordion opens */
+
+
+
+/* ─────────── Sections ─────────── */
+.help-section {
+  margin-bottom: 36px;
+}
+
+.help-section-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--accent);
+}
+
+/* ─────────── Accordion ─────────── */
+.help-accordion-item {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  transition: 0.25s ease;
+}
+
+.help-accordion-btn {
+  width: 100%;
+  padding: 18px 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.help-accordion-btn:hover {
+  background: #eff5ff;
+}
+
+.help-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.help-icon-btn {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.help-chevron {
+  font-size: 18px;
+  color: var(--accent);
+}
+
+/* ─────────── Panel ─────────── */
+.help-accordion-panel {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  background: #fafcff;
+  animation: fadeIn 0.22s ease;
+}
+
+/* ─────────── Issue Form ─────────── */
+.help-issue-form {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #e9f2ff;
+  border: 1px solid #bcd6f4;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.help-issue-form textarea {
+  border-radius: 8px;
+  border: 1px solid #a0c4e8;
+  padding: 10px;
+  min-height: 100px;
+}
+
+.help-issue-form input[type="file"]::file-selector-button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.help-issue-form button {
+  padding: 10px 18px;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ─────────── Animation ─────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─────────── DARK MODE ─────────── */
+body.raahi-dark .help-header,
+body.raahi-dark .help-section-title {
+  color: #93c5fd;
+}
+
+body.raahi-dark {
+  background: #0e1625;
+  color: #e5e7eb;
+}
+
+body.raahi-dark .help-accordion-item {
+  background: #c8d3e6;
+  border-color: #334155;
+}
+
+body.raahi-dark .help-accordion-btn:hover {
+  background: #b4ccf7;
+}
+
+body.raahi-dark .help-accordion-panel {
+  background: #142033;
+  border-color: #334155;
+}
+
+body.raahi-dark .help-issue-form {
+  background: #182538;
+  border-color: #334155;
+}
+
+body.raahi-dark .help-issue-form button {
+  background: #3b82f6;
+}
+
+/* ─────────── Custom Scrollbar (Raahi theme) ─────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e6f1ff;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4c90ff;
+}
+
+/* Dark mode scrollbar */
+body.raahi-dark ::-webkit-scrollbar-track {
+  background: #122031;
+}
+
+body.raahi-dark ::-webkit-scrollbar-thumb {
+  background: #3b82f6;
+}
+/* ============================
+   HELP PAGE RESPONSIVE FIX
+   (keeps desktop same)
+============================ */
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Mobile + tablet */
+@media (max-width: 768px) {
+  .help-container{
+    margin-top: 450px;
+  }
+
+  .help-container {
+    padding: 18px 14px 50px;
+  }
+
+  /* Fix huge empty space on mobile */
+  .help-header {
+    margin-top: 40px;   /* was 600px */
+    font-size: 24px;
+    margin-bottom: 22px;
+  }
+
+  .help-section-title {
+    font-size: 18px;
+  }
+
+  /* Accordion should take full width inside container */
+  .help-accordion-item {
+    width: 100%;
+  }
+
+  .help-accordion-btn {
+    padding: 14px 14px;
+    font-size: 15px;
+    gap: 10px;
+  }
+
+  .help-item-controls {
+    gap: 8px;
+  }
+
+  .help-chevron {
+    font-size: 16px;
+  }
+
+  .help-accordion-panel {
+    padding: 14px 14px;
+    font-size: 14px;
+  }
+
+  .help-issue-form {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .help-issue-form textarea {
+    min-height: 90px;
+  }
+
+  .help-issue-form button {
+    width: 100%;
+    padding: 11px 16px;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 480px) {
+  .help-container{
+    margin-top: 450px;
+  }
+
+  .help-header {
+    margin-top: 25px;
+    font-size: 22px;
+  }
+
+  .help-accordion-btn {
+    font-size: 14px;
+  }
+
+  .help-icon-btn {
+    font-size: 16px;
+  }
+}
